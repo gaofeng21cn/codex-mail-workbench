@@ -5,6 +5,7 @@ Family-wide documentation lifecycle rules live in the [OPL docs lifecycle policy
 | Document | Sole responsibility |
 | --- | --- |
 | [English README](../README.md) / [中文 README](../README.zh-CN.md) | Product overview, installation, quickstart commands, safety summary, and verification entry |
+| [Workflow & Drafting Guide](workflows.md) | Daily CLI runbook, sync budgets, controlled moves, Server Drafts, and Apple Mail drafting/diagnostics rules |
 | [Repository agent rules](../AGENTS.md) | Maintainer constraints, storage/safety boundaries, and documentation rules |
 | [Architecture](architecture.md) | Internal engine layers, runtime ownership & workspace invariants, workbench, server drafts, mail/memory currentness, and App ABI |
 | [Local Profile & Operations](local-profile.md) | Keychain/Graph OAuth setup, Himalaya & host launcher config, Profile workspace setup/migration, and Obsidian/Markdown knowledge CLI |
