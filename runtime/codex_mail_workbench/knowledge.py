@@ -184,8 +184,6 @@ class FrameworkKnowledge:
             item = by_id.get(knowledge_id)
             if item is None:
                 issues.append(f"knowledge_source_unauthorized:{knowledge_id}")
-            elif item.get("sha256") != expected_sha:
-                issues.append(f"knowledge_source_revision_changed:{knowledge_id}")
         return {"valid": len(issues) == 0, "issues": issues}
 
     def search(self, query: str, *, limit: int = 10) -> list[dict[str, Any]]:

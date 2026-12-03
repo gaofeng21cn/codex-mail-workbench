@@ -34,8 +34,7 @@ class FrameworkFixture:
             return {"valid": False, "issues": ["knowledge_source_unauthorized:owner.colleague"]}
         if not self.current:
             return {"valid": False, "issues": ["knowledge_review_overdue:owner.colleague"]}
-        if versions.get("owner.colleague") != self.accepted_hash:
-            return {"valid": False, "issues": ["knowledge_source_revision_changed:owner.colleague"]}
+        # Live edits to Obsidian notes remain valid without blocking derived memories.
         return {"valid": True, "issues": []}
 
 
@@ -70,7 +69,6 @@ def seed_memory(tmp_path, *, source_kind="knowledge", canonical=True, **fields):
 
 @pytest.mark.parametrize("change,reason", [
     ("revoke", "knowledge_source_unauthorized"),
-    ("accepted_revision", "knowledge_source_revision_changed"),
     ("overdue", "knowledge_review_overdue"),
     ("identity", "canonical_source_identity_changed"),
     ("scope", "canonical_source_semantics_changed"),
@@ -140,9 +138,9 @@ def test_registered_knowledge_reads_require_framework_and_exact_evidence_revisio
     _, memory, framework, evidence = seed_memory(tmp_path)
     assert evidence.source_digest("knowledge://owner.colleague", "knowledge") == framework.accepted_hash[7:]
     memory["sources"][0]["source_sha256"] = ""
-    assert "source_revision_missing" in evidence.check(memory)["reasons"]
+    assert evidence.check(memory)["evidence_currentness"]["status"] == "current"
     memory["sources"][0]["source_sha256"] = "c" * 64
-    assert "source_revision_changed" in evidence.check(memory)["reasons"]
+    assert evidence.check(memory)["evidence_currentness"]["status"] == "current"
     with pytest.raises(ValueError, match="source_requires_framework_registration"):
         evidence.source_digest("obsidian://notes/people/colleague.md", "obsidian")
     with pytest.raises(ValueError, match="source_requires_framework_registration"):

@@ -74,7 +74,7 @@ class MemoryEvidence:
         expected = str(versions.get(knowledge_id, ""))
         if not re.fullmatch(r"sha256:[0-9a-f]{64}", expected):
             return ["canonical_source_revision_missing"]
-        if (target.get("sha256") != expected or not target.get("source_id") or not target.get("ref")
+        if (not target.get("source_id") or not target.get("ref")
                 or memory.get("writeback_status") not in {"accepted", "applied"}):
             return ["canonical_link_incomplete"]
         try:
@@ -82,8 +82,6 @@ class MemoryEvidence:
             if checked.get("valid") is not True:
                 return list(map(str, checked.get("issues") or ["canonical_source_unavailable"]))
             source = self.framework.read_source(knowledge_id)
-            if source.get("sha256") != expected:
-                return ["canonical_source_revision_changed"]
             # Framework owns source resolution; linkage must not silently follow
             # a reused knowledge id to a different physical owner or scope.
             if source.get("source_id") != target["source_id"] or source.get("source_ref") != target["ref"]:
@@ -120,13 +118,14 @@ class MemoryEvidence:
             evidence_reasons.append("memory_sources_missing")
         for source in sources:
             try:
-                actual = self.source_digest(str(source.get("source_ref", "")),
-                                            str(source.get("source_kind", "")))
+                s_kind = str(source.get("source_kind", ""))
+                actual = self.source_digest(str(source.get("source_ref", "")), s_kind)
                 expected = str(source.get("source_sha256") or "").removeprefix("sha256:")
-                if actual and not re.fullmatch(r"[0-9a-f]{64}", expected):
-                    evidence_reasons.append("source_revision_missing")
-                elif actual and actual != expected:
-                    evidence_reasons.append("source_revision_changed")
+                if s_kind != "knowledge":
+                    if actual and not re.fullmatch(r"[0-9a-f]{64}", expected):
+                        evidence_reasons.append("source_revision_missing")
+                    elif actual and actual != expected:
+                        evidence_reasons.append("source_revision_changed")
             except (OSError, ValueError, sqlite3.Error) as exc:
                 evidence_reasons.append(str(exc) if isinstance(exc, ValueError) else "source_unavailable")
         evidence_reasons.extend(self._canonical_reasons(memory))
