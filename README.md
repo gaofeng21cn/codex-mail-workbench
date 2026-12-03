@@ -1,8 +1,15 @@
 <p align="center">
-  <img src="assets/branding/opl-relay-logo.png" alt="OPL Relay logo" width="132" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/opl-relay-logo-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/branding/opl-relay-logo.png" />
+    <img src="assets/branding/opl-relay-logo.png" alt="OPL Relay logo" width="132" />
+  </picture>
 </p>
 
 <p align="center"><strong>English</strong> | <a href="./README.zh-CN.md">中文</a></p>
+
+> [!IMPORTANT]
+> **Archived (2026-12-03)**: `opl-relay` is archived and no longer actively maintained. Mail workflows, IMAP/Gmail operations, and Codex MCP mail integration have transitioned exclusively to **MailX** (`mailx-mcp`).
 
 <h1 align="center">OPL Relay</h1>
 

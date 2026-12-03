@@ -1,8 +1,15 @@
 <p align="center">
-  <img src="assets/branding/opl-relay-logo.png" alt="OPL Relay logo" width="132" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/opl-relay-logo-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/branding/opl-relay-logo.png" />
+    <img src="assets/branding/opl-relay-logo.png" alt="OPL Relay logo" width="132" />
+  </picture>
 </p>
 
 <p align="center"><a href="./README.md">English</a> | <strong>中文</strong></p>
+
+> [!IMPORTANT]
+> **已归档（2026-12-03）**：`opl-relay` 已归档停用，不再继续维护。邮件工作台、服务器归档与 Codex MCP 邮件协同已全面切换至 **MailX**（`mailx-mcp`）。
 
 <h1 align="center">OPL Relay</h1>
 
